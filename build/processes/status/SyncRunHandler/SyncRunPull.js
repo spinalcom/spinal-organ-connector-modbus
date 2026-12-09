@@ -126,7 +126,7 @@ class SyncRunPull {
             const existingDevice = devices.find((d) => d.name === deviceName);
             const dataPoint = {
                 name: row['Data Point Name'],
-                type: row['Type'],
+                type: row['Type'], // "holding_register", "coil", etc.
                 bus_address: parseInt(row['Bus Address']),
                 address: parseInt(row['Address']),
                 size: row['Size'] ? parseInt(row['Size']) : undefined,

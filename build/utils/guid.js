@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.guid = void 0;
+exports.guid = guid;
 /*
  * Copyright 2021 SpinalCom - www.spinalcom.com
  *
@@ -41,5 +41,4 @@ function s4() {
 function guid() {
     return `${s4()}-${Date.now().toString(16)}`;
 }
-exports.guid = guid;
 //# sourceMappingURL=guid.js.map

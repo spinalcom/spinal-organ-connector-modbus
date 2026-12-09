@@ -3,7 +3,9 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ModbusConnectionManager = exports.ModbusConnectionWrapper = exports.isConnectionError = exports.getModbusTimeoutMs = exports.ModbusDeadlineError = exports.ModbusBackoffError = void 0;
+exports.ModbusConnectionManager = exports.ModbusConnectionWrapper = exports.ModbusDeadlineError = exports.ModbusBackoffError = void 0;
+exports.getModbusTimeoutMs = getModbusTimeoutMs;
+exports.isConnectionError = isConnectionError;
 const modbus_serial_1 = __importDefault(require("modbus-serial"));
 const DEFAULT_TIMEOUT_MS = 2000;
 const DEFAULT_BACKOFF_BASE_MS = 5000;
@@ -34,7 +36,6 @@ function getModbusTimeoutMs() {
     const value = parseInt(process.env.MODBUS_TIMEOUT, 10);
     return Number.isFinite(value) && value > 0 ? value : DEFAULT_TIMEOUT_MS;
 }
-exports.getModbusTimeoutMs = getModbusTimeoutMs;
 /**
  * True when the TCP connection can no longer be trusted. A Modbus exception or
  * a silent meter behind a gateway says nothing about the gateway itself, so the
@@ -45,7 +46,6 @@ function isConnectionError(error) {
         return false;
     return error?.name !== 'TransactionTimedOutError';
 }
-exports.isConnectionError = isConnectionError;
 class ModbusConnectionWrapper {
     ip;
     port;

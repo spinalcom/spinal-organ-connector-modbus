@@ -23,7 +23,7 @@
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.SpinalNodeGetParent = void 0;
+exports.SpinalNodeGetParent = SpinalNodeGetParent;
 async function loadRelation(spinalNodePointer) {
     try {
         const relation = await spinalNodePointer.load();
@@ -51,5 +51,4 @@ async function SpinalNodeGetParent(node, relationNames) {
     const res = await Promise.all(prom);
     return res.filter((e) => e !== undefined);
 }
-exports.SpinalNodeGetParent = SpinalNodeGetParent;
 //# sourceMappingURL=SpinalNodeGetParent.js.map

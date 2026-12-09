@@ -4,6 +4,18 @@ Each entry gives the reason for the change, the fix, and how it was verified.
 
 ## Unreleased
 
+### Dependencies upgraded, Node 24
+
+- **Reason:** `npm audit` reported 3 high (axios 0.21, axios-concurrency, xlsx 0.18) and 11 moderate vulnerabilities, and the toolchain was TypeScript 4 with `@types/node` 10.
+- **Fix:**
+  - Node 24 or newer is required (`engines`, `.nvmrc`). TypeScript 6, `@types/node` 24, ts-node 10; `tsconfig.json` uses `module: node20`, `rootDir`, `types` and `strict: false` (TypeScript 6 defaults).
+  - xlsx 0.20.3, whose fixed versions are not on npm: the tarball from the SheetJS CDN is stored in `vendor/` and installed from its GitHub URL.
+  - dotenv 18, loaded with `quiet: true` so the start log stays the same. From dotenv 15 on, an unquoted value stops at `#`: put values that contain `#` (a password for example) in quotes in `.env`.
+  - modbus-serial 8.0.25. Lockfile regenerated with npm 11.
+  - Removed, as nothing uses them: axios, axios-concurrency, axios-debug-log (it hooked an axios instance the organ never used), axios-retry, getmac (spinal-lib-organ-monitoring declares its own), moment (import never used), moment-timezone, @types/mocha, doctoc, jsdoc-babel, jsdoc-to-markdown, tslint, tslint-config-airbnb (no lint script) and `tslint.json`.
+  - The `debug` script points at `src/index.ts` (it named a file that does not exist).
+- **Verified:** `npm test` (14/14), `npm audit` 0 vulnerabilities, and the organ run before and after on a throwaway hub with a Modbus simulator and an unreachable device: same twin, same values, same writes, same logs, and the same failures without a hub, with a wrong password or without a digital twin.
+
 ### Install: lockfile regenerated
 
 - **Reason:** `package-lock.json` used `lockfileVersion: 1` (npm 5/6) and held 40 git references. `spinalcom-utils i` runs `npm i`, which followed those references: each cloned dependency started its own `npm install --force`. On vps-10 this reached several hundred processes, filled 30 GB of RAM and restarted BOS services.
