@@ -695,6 +695,7 @@ export class SyncRunPull {
             dataPoint.name,
             0
           );
+          // @ts-ignore
           SpinalGraphService._addNode(endpointNode);
           await this.nwService.setEndpointValue(endpointNode.info.id.get(), 0);
           await this.timeseriesService.pushFromEndpoint(
@@ -712,6 +713,7 @@ export class SyncRunPull {
             { value: '366' }
           );
         }
+        // @ts-ignore
         SpinalGraphService._addNode(endpointNode);
 
         // Queue the read operation
@@ -869,6 +871,7 @@ export class SyncRunPull {
         }
 
         // Add to GraphService so we can get RealNode from id
+        // @ts-ignore
         SpinalGraphService._addNode(endpointNode);
 
         // Load value model
@@ -952,6 +955,7 @@ export class SyncRunPull {
             dataPoint.name,
             0
           );
+          // @ts-ignore
           SpinalGraphService._addNode(endpointNode);
           await this.nwService.setEndpointValue(endpointNode.info.id.get(), 0);
           await this.timeseriesService.pushFromEndpoint(
@@ -969,6 +973,7 @@ export class SyncRunPull {
             { value: '366' }
           );
         }
+        // @ts-ignore
         SpinalGraphService._addNode(endpointNode);
       }
     }

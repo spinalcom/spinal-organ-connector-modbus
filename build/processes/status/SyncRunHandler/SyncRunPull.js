@@ -546,12 +546,14 @@ class SyncRunPull {
                 if (!endpointNode) {
                     console.log('Endpoint does not exist, creating new endpoint... ', dataPoint.name);
                     endpointNode = await this.createEndpoint(deviceNode.getId().get(), dataPoint.name, 0);
+                    // @ts-ignore
                     spinal_env_viewer_graph_service_1.SpinalGraphService._addNode(endpointNode);
                     await this.nwService.setEndpointValue(endpointNode.info.id.get(), 0);
                     await this.timeseriesService.pushFromEndpoint(endpointNode.info.id.get(), 0);
                     const realNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(endpointNode.getId().get());
                     await spinal_env_viewer_plugin_documentation_service_1.attributeService.updateAttribute(realNode, 'default', 'timeSeries maxDay', { value: '366' });
                 }
+                // @ts-ignore
                 spinal_env_viewer_graph_service_1.SpinalGraphService._addNode(endpointNode);
                 // Queue the read operation
                 await connection.execute(dataPoint.bus_address, async (client) => {
@@ -654,6 +656,7 @@ class SyncRunPull {
                     continue;
                 }
                 // Add to GraphService so we can get RealNode from id
+                // @ts-ignore
                 spinal_env_viewer_graph_service_1.SpinalGraphService._addNode(endpointNode);
                 // Load value model
                 const valueModel = (await endpointNode.element.load()).currentValue;
@@ -699,12 +702,14 @@ class SyncRunPull {
                     // Create new endpoint
                     console.log('Endpoint do not exist, creating new endpoint... ', dataPoint.name);
                     endpointNode = await this.createEndpoint(deviceNode.getId().get(), dataPoint.name, 0);
+                    // @ts-ignore
                     spinal_env_viewer_graph_service_1.SpinalGraphService._addNode(endpointNode);
                     await this.nwService.setEndpointValue(endpointNode.info.id.get(), 0);
                     await this.timeseriesService.pushFromEndpoint(endpointNode.info.id.get(), 0);
                     const realNode = spinal_env_viewer_graph_service_1.SpinalGraphService.getRealNode(endpointNode.getId().get());
                     await spinal_env_viewer_plugin_documentation_service_1.attributeService.updateAttribute(realNode, 'default', 'timeSeries maxDay', { value: '366' });
                 }
+                // @ts-ignore
                 spinal_env_viewer_graph_service_1.SpinalGraphService._addNode(endpointNode);
             }
         }
