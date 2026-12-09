@@ -7,38 +7,28 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "tsc -w & nodemon index.js",
-    "debug": "ts-node ./src/index.js",
+    "debug": "ts-node ./src/index.ts",
     "build": "tsc",
     "start": "node index.js"
   },
+  "engines": {
+    "node": ">=24"
+  },
   "dependencies": {
-    "axios": "^0.21.1",
-    "axios-concurrency": "^1.0.1",
-    "axios-debug-log": "^0.8.2",
-    "axios-retry": "^3.1.9",
-    "dotenv": "^8.2.0",
-    "getmac": "^5.20.0",
-    "modbus-serial": "^8.0.16",
-    "moment": "^2.29.4",
-    "moment-timezone": "^0.5.33",
+    "dotenv": "^18.0.10",
+    "modbus-serial": "^8.0.25",
     "spinal-core-connectorjs_type": "git+https://github.com/spinalcom/spinal-core-connectorjs_type.git",
     "spinal-env-viewer-graph-service": "git+https://github.com/spinalcom/Spinal-Graph-Service.git",
     "spinal-env-viewer-plugin-documentation-service": "git+https://github.com/spinalcom/spinal-env-viewer-plugin-documentation-service.git",
     "spinal-env-viewer-plugin-group-manager-service": "git+https://github.com/spinalcom/spinal-env-viewer-plugin-group-manager-service.git",
     "spinal-lib-organ-monitoring": "git+https://github.com/spinalcom/spinal-lib-organ-monitoring.git",
     "spinal-service-ticket": "git+https://github.com/spinalcom/spinal-service-ticket.git",
-    "xlsx": "^0.18.5"
+    "xlsx": "https://raw.githubusercontent.com/spinalcom/spinal-organ-connector-modbus/2ae73efdfa7fd972f58d909d542254afc51ee765/vendor/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
-    "@types/mocha": "^5.2.5",
-    "@types/node": "^10.12.12",
-    "doctoc": "^2.2.0",
-    "jsdoc-babel": "^0.5.0",
-    "jsdoc-to-markdown": "^7.0.1",
-    "ts-node": "^8.5.4",
-    "tslint": "^5.11.0",
-    "tslint-config-airbnb": "^5.11.1",
-    "typescript": "^4.0.0"
+    "@types/node": "^24.19.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
   },
   "keywords": [],
   "author": "",

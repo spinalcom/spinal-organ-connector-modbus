@@ -1,4 +1,3 @@
-import moment = require('moment');
 import fs = require('fs');
 import {
   SpinalContext,

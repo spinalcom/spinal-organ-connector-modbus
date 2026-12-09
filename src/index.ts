@@ -21,8 +21,6 @@
  * with this file. If not, see
  * <http://resources.spinalcom.com/licenses.pdf>.
  */
-require('axios-debug-log');
-
 import { SpinalGraph } from 'spinal-env-viewer-graph-service';
 import { OrganProcess } from './processes/OrganProcess';
 
