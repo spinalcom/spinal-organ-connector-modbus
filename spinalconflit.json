@@ -6,5 +6,9 @@
   "spinal-model-timeseries": {
     "forceCommit": "faa5211a15177cf1ec3068badb51fe3333a3c3f9",
     "found": {}
+  },
+  "spinal-lib-organ-monitoring": {
+    "forceCommit": "9dbdc7858f1c4c508bf521e2820cdc5f1e68b6c1",
+    "found": {}
   }
 }

@@ -43,7 +43,7 @@
     "spinal-env-viewer-graph-service": "Spinal-Graph-Service",
     "spinal-env-viewer-plugin-documentation-service": "spinal-env-viewer-plugin-documentation-service",
     "spinal-env-viewer-plugin-group-manager-service": "spinal-env-viewer-plugin-group-manager-service",
-    "spinal-lib-organ-monitoring": "spinal-lib-organ-monitoring",
+    "spinal-lib-organ-monitoring": "spinal-lib-organ-monitoring#9dbdc7858f1c4c508bf521e2820cdc5f1e68b6c1",
     "spinal-model-bmsnetwork": "spinal-model-bmsnetwork",
     "spinal-model-timeseries": "spinal-model-timeseries#faa5211a15177cf1ec3068badb51fe3333a3c3f9",
     "spinal-service-ticket": "spinal-service-ticket",
